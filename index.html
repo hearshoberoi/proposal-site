@@ -964,6 +964,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 }
 
 /* ---------- phones: fit the visible screen, scroll normally, stay light ---------- */
+.stop{display:none}
 .hero.off .hx-float{animation-play-state:paused}
 .hero.off .hx-grid,.hero.off .hx-band{visibility:hidden}
 @media (max-width:760px){
@@ -979,12 +980,11 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
   .me{padding:64px 0 44px}.me-l{opacity:1;transform:none}.me-pt{opacity:1;transform:none;transition:none}
   .pola{transform:translateY(26px) rotate(4deg);transition:transform .7s cubic-bezier(.2,.9,.25,1)}.me.in .pola{transform:rotate(-3deg)}
   .hx-grid{padding-top:10svh}.hx-band.mint{bottom:7svh}.hx-band.navy{bottom:10svh}
-  .why,.chg{height:auto;overflow-x:hidden;overflow-x:clip}.why-pin,.chg-pin{position:relative;height:auto;overflow:visible}
-  .why-pin{padding:56px 0 48px}.chg-pin{padding:72px 0 64px}
-  .why-shake{will-change:auto}.why-wd{transform:scale(1.5) rotate(var(--r,0deg))}.why-wd.w2{transition-delay:.12s}.why-wd.w3{transition-delay:.24s}
+  .why,.chg{height:100vh;height:100svh;overflow-x:clip}.why-pin,.chg-pin{height:100vh;height:100svh;overflow:visible}
+  .why-shake{will-change:auto}.why-wd{transform:scale(1.5) rotate(var(--r,0deg))}
   .rs-c{transform:translateY(14px);transition:opacity .3s ease-out,transform .4s cubic-bezier(.2,.8,.2,1)}.rs-ic{transition-delay:80ms}
   .chg-hd .cw{opacity:.4}
-  [data-reveal]{opacity:1;transform:none;transition:none}
+  .statement{padding:60px 0 84px}
   .hx-phone{box-shadow:0 24px 40px rgba(3,39,66,.35)}.hx-float{box-shadow:0 10px 22px rgba(3,39,66,.25)}
   .wm picture{position:absolute;inset:0;animation:wmIn .7s cubic-bezier(.2,.8,.2,1) .15s both}
   @keyframes wmIn{from{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{clip-path:inset(0 0 0 0);transform:none}}
@@ -1008,6 +1008,50 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
   .lk-n,.lk-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.lk-n{background:rgba(246,247,250,.88)!important}
   .sig .side{text-align:left}
   .outro{padding:88px 0 72px}.bye{margin-top:72px}
+}
+/* ---------- phones: scroll transitions and stops ----------
+   The browser itself ties these to the scroll (transform and opacity only), so the page never waits for a script.
+   Rule: the next thing always moves with the finger. What holds still is the page being left behind. */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y proximity}
+  .stop{display:block;height:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .stop.end{scroll-margin-top:calc(100svh + 30px)}   /* the whole page has been read; the next one is still off screen */
+  .stop.card{position:absolute;left:0;top:calc(var(--n)*(var(--rs) + 14px));scroll-margin-top:calc(62px + var(--n)*9px)}
+  /* pages settle, then the next one slides over the top */
+  .hero{position:sticky;top:0}
+  .me,.about{position:sticky;top:var(--hold,0px)}
+  .me,.about,.why{border-radius:30px 30px 0 0;margin-top:-30px;box-shadow:0 -14px 40px rgba(3,39,66,.3)}
+  .me{margin-top:0}.me,.about{padding-bottom:72px}.about{padding-top:96px}.why-pin{padding-top:44px}
+  .statement,.chg,.tr-wrap{position:relative;background:var(--ff)}
+  .past{visibility:hidden}
+  .me,.about,.road,.outro{overflow-x:clip}
+  /* five reasons: a deck. Each card stops at the top and the next one is dealt onto it */
+  .rs-grid{position:relative;display:flex;flex-direction:column;gap:14px}
+  .rs-c{position:sticky;top:calc(62px + var(--i)*9px);min-height:var(--rs,0px);align-content:flex-start;background:none;isolation:isolate}
+  /* painted on a layer behind: Safari tints its address bar with the background of anything stuck near the edge */
+  .rs-c::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#4471f2;box-shadow:0 -8px 24px rgba(3,39,66,.22)}
+}
+@supports (animation-timeline:view()){
+ @media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .hx-pin{transform-origin:50% 30%;animation:sinkAway linear both;animation-timeline:scroll(root block);animation-range:0 100svh}
+  #heroPhone{animation:straighten linear both;animation-timeline:scroll(root block);animation-range:0 60svh}
+  @keyframes sinkAway{to{transform:scale(.9);opacity:.3}}
+  @keyframes straighten{to{transform:rotate(0deg) translateY(-26px)}}
+  .me-l{animation:riseIn linear both;animation-timeline:view();animation-range:cover 0px cover 200px}
+  .pola{transition:none;animation:photoIn linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes photoIn{from{transform:translate(34vw,30px) rotate(17deg)}to{transform:rotate(-3deg)}}
+  .me-pt,.ab-card{animation:fromRight linear both;animation-timeline:view();animation-range:cover 0px cover 120px}
+  @keyframes fromRight{from{opacity:.2;transform:translateX(46px)}to{opacity:1;transform:none}}
+  .ab-hd,.ab-sub,.rv-head,.rc-gate,.rc-col,.q2{animation:riseIn linear both!important;animation-timeline:view()!important;animation-range:cover 0px cover 170px!important}
+  @keyframes riseIn{from{opacity:.15;transform:translateY(44px) scale(.96)}to{opacity:1;transform:none}}
+  .why-stack{animation:easeOff linear both;animation-timeline:--why;animation-range:exit 12% exit 85%}.why{view-timeline:--why}
+  .chg-pin .wrap{animation:easeOff linear both;animation-timeline:--chg;animation-range:exit 0% exit 80%}.chg{view-timeline:--chg}
+  @keyframes easeOff{to{transform:scale(.9);opacity:.2}}
+  #tour{view-timeline:--tour}.p4-nav4{animation:barIn linear both;animation-timeline:--tour;animation-range:cover 140px cover 320px}
+  @keyframes barIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  #pv4{animation:phoneUp linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes phoneUp{from{transform:translateY(50px) scale(.86) rotate(-5deg)}to{transform:none}}
+ }
 }
 /* short screens: shrink the opening phone so all of it shows under the name */
 @media (max-width:520px){.hx-name,.hx-for{font-size:min(52px,13.2vw)}}
@@ -1060,6 +1104,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 </section>
 
 <!-- 00b HI -->
+<i class="stop" aria-hidden="true"></i>
 <section class="me" id="hi">
   <div class="me-pin"><div class="wrap me-g">
     <div class="me-l">
@@ -1077,6 +1122,8 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 </section>
 
 <!-- 00c ABOUT -->
+<i class="stop end" aria-hidden="true"></i>
+<i class="stop" aria-hidden="true"></i>
 <section class="about" id="about">
   <div class="ab-pin"><div class="wrap">
     <h2 class="hd ab-hd">How I got <em>here.</em></h2>
@@ -1094,6 +1141,8 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 </section>
 
 <!-- 00d WHY FLASHFOOD -->
+<i class="stop end" aria-hidden="true"></i>
+<i class="stop" aria-hidden="true"></i>
 <section class="why" id="why">
   <div class="why-pin"><div class="why-shake"><div class="why-stack">
     <h2 class="sr">Why Flashfood?</h2>
@@ -1104,6 +1153,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 </section>
 
 <!-- 01 STATEMENT -->
+<i class="stop" aria-hidden="true"></i>
 <section class="statement" id="statement">
   <div class="wrap">
     <h2 class="sr">Five reasons</h2>
@@ -1113,11 +1163,13 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
       <div class="rs-c" style="--i:2"><span class="rs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M19 2v4h-4M5 22v-4h4"/></svg></span><h3>Same funnel, bigger stakes</h3><p>Flashfood's growth depends on repeat purchases. At SoleSavy, real-time alerts and a reason to return kept 90% of members active daily. I'd do the same here in a far bigger market.</p></div>
       <div class="rs-c" style="--i:3"><span class="rs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><h3>Personalization &amp; Discovery</h3><p>Flashfood inventory changes by the hour and by location. I've built for that kind of personalization before: filters by keyword, size and region, plus an AI agent that learned what each shopper wanted and pinged them the moment it was available.</p></div>
       <div class="rs-c" style="--i:4"><span class="rs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>Built in Toronto</h3><p>Canada has incredible talent, and I want to help prove the best products can be built here.</p></div>
+      <i class="stop card" style="--n:2" aria-hidden="true"></i><i class="stop card" style="--n:4" aria-hidden="true"></i>
     </div>
   </div>
 </section>
 
 <!-- 02 TOUR -->
+<i class="stop" aria-hidden="true"></i>
 <section class="chg" id="change">
   <div class="chg-pin">
     <div class="wrap">
@@ -1146,6 +1198,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 </template>
 
 <div class="tr-wrap">
+<i class="stop" aria-hidden="true"></i>
 <section id="tour" aria-label="The prototype: today vs. proposed">
   <div id="tourDim"></div>
   <div class="p4-g4">
@@ -1223,6 +1276,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 <div class="tour-hold" aria-hidden="true"></div>
 
 <!-- 03 ROADMAP -->
+<i class="stop" aria-hidden="true"></i>
 <section class="road" id="roadmap">
   <div class="road-pin">
     <div class="road-track" id="track"></div>
@@ -1232,6 +1286,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 </div>
 
 <!-- OUTRO -->
+<i class="stop" aria-hidden="true"></i>
 <section class="outro" id="outro">
   <div class="wrap">
     <h2 class="outro-title hd" id="outroT">I'm at my best <span class="nw"><mark>building</mark>,</span> and this is the kind of work I'd bring to Flashfood's shoppers from <span class="nw"><mark>day one</mark>.</span></h2>
@@ -2086,6 +2141,38 @@ onResize(() => drawRoadArrows());
 addEventListener("load", () => drawRoadArrows());
 document.fonts && document.fonts.ready.then(() => drawRoadArrows());
 
+/* ---------- phones: how far each page scrolls before it holds still for the next one ---------- */
+function holds(){
+  const mob = MOB();
+  ["hi", "about"].forEach(id => $(id).style.setProperty("--hold", mob ? Math.min(0, SVH - $(id).offsetHeight) + "px" : "0px"));
+  const grid = $("reasons"), cards = [...grid.querySelectorAll(".rs-c")]; grid.style.setProperty("--rs", "0px");
+  if (mob) grid.style.setProperty("--rs", Math.max(...cards.map(c => c.offsetHeight)) + "px");
+}
+onResize(holds); addEventListener("load", holds); document.fonts.ready.then(holds); holds();
+document.querySelectorAll(".about .ab-node").forEach(n => n.addEventListener("click", () => setTimeout(holds, 30)));
+// pages that are fully covered stop being drawn
+new IntersectionObserver(es => es.forEach(e => ["hi", "about"].forEach(id => $(id).classList.toggle("past", MOB() && e.boundingClientRect.top < 0 && !e.isIntersecting))), {rootMargin:"0px 0px 200px 0px"}).observe($("why"));
+
+/* ---------- phones: never rest halfway between two pages ----------
+   Runs only once the finger is up and the scroll has stopped. Two stops a screen or less apart show everything between them, so it finishes the move. */
+(function(){
+  let touching = false, timer = 0, last = scrollY, dir = 1;
+  const points = () => [0, ...[...document.querySelectorAll(".stop")].map(s => s.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(s).scrollMarginTop))].sort((a, b) => a - b);
+  function settle(){
+    if (!MOB() || REDUCED || touching) return;
+    const y = scrollY, P = points(), i = P.findIndex((p, k) => y >= p - 1 && y < P[k + 1] - 1);
+    if (i < 0 || P[i + 1] - P[i] > SVH + 34) return;
+    if (y > $("tour").getBoundingClientRect().top + y - 4) return;   // prototype and roadmap: free scrolling
+    const a = P[i], b = P[i + 1], k = (y - a) / (b - a);
+    if (y - a < 3 || b - y < 3) return;
+    window.scrollTo({top: (dir > 0 ? k > .16 : k > .84) ? b : a, behavior:"smooth"});
+  }
+  const wait = () => { clearTimeout(timer); timer = setTimeout(settle, 130); };
+  addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - last) > 1){ dir = y > last ? 1 : -1; last = y; } wait(); }, {passive:true});
+  addEventListener("touchstart", () => { touching = true; clearTimeout(timer); }, {passive:true});
+  ["touchend", "touchcancel"].forEach(e => addEventListener(e, ev => { touching = ev.touches.length > 0; wait(); }, {passive:true}));
+})();
+
 /* ---------- reveal on enter ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
 document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
@@ -2101,6 +2188,7 @@ function jumpTo(t){
     const q = SEQ.findIndex(s => s.box && s.box.classList && s.box.classList.contains("q2"));   // just before "My first 90 days": all three phases are in
     const st = SEQ[q > 0 ? q - 1 : SEQ.length - 1]; if (st && st.s1) return top + st.s1 + 4;
   }
+  if (t.id === "hi" && MOB()) return heroH;
   if (t.id === "tour") return top + 2;
   return top;
 }
@@ -2296,7 +2384,14 @@ kick();
   function upd(){
     busy = false;
     const r = sec.getBoundingClientRect(), vh = SVH;
-    if (MOB()){ if (r.top < vh * .9) words.forEach(el => el.classList.add("on")); return; }
+    if (MOB()){   // phones: the words stamp in while the page is still arriving, so it is complete when it stops
+      words.forEach((el, i) => {
+        const on = r.top < vh * [.5, .3, .1][i];
+        if (on && !el.classList.contains("on")){ sh.classList.remove("hit"); void sh.offsetWidth; sh.classList.add("hit"); el.classList.add("on"); }
+        else if (r.top > vh) el.classList.remove("on");
+      });
+      return;
+    }
     if (r.bottom < 0 || r.top > vh) return;
     const p = Math.max(0, Math.min(1, -r.top / (r.height - vh)));
     words.forEach((el, i) => {
@@ -2347,7 +2442,7 @@ kick();
   const w=[...sec.querySelectorAll(".cw")], nx=sec.querySelector(".chg-next");
   let tick=false;
   function upd(){ tick=false; const r=sec.getBoundingClientRect(), vh=SVH;
-    if(MOB()){ if(r.top<vh*.8&&!w[0].classList.contains("on")){ w.forEach((e,i)=>{e.style.transitionDelay=i*35+"ms";e.classList.add("on");}); nx.classList.add("on"); } return; }
+    if(MOB()){ const n=Math.round(clamp((vh*.62-r.top)/(vh*.62))*w.length); w.forEach((e,i)=>e.classList.toggle("on",i<n)); nx.classList.toggle("on",n>=w.length); return; }
     const p=Math.min(1,Math.max(0,(-r.top+vh*.35)/(r.height-vh*.65)));
     const lit=Math.round(p/.75*w.length);
     w.forEach((e,i)=>e.classList.toggle("on",i<lit));
@@ -2465,10 +2560,11 @@ let gliding = 0;
 function glideTo(el){
   const id = ++gliding, y0 = scrollY, d = el.getBoundingClientRect().top, t0 = performance.now();
   if (REDUCED) return window.scrollTo(0, y0 + d);
+  const root = document.documentElement; root.style.scrollSnapType = "none";   // no stops while gliding
   (function f(){ if (id !== gliding) return; const k = clamp((performance.now() - t0) / 380);
-    window.scrollTo(0, y0 + d * ease(k)); if (k < 1) requestAnimationFrame(f); })();
+    window.scrollTo(0, y0 + d * ease(k)); if (k < 1) requestAnimationFrame(f); else root.style.scrollSnapType = ""; })();
 }
-["touchstart","wheel"].forEach(e => addEventListener(e, () => gliding++, {passive:true}));
+["touchstart","wheel"].forEach(e => addEventListener(e, () => { gliding++; document.documentElement.style.scrollSnapType = ""; }, {passive:true}));
 function go(k){ if (busy) return; ci = (k + T) % T; mode = "b"; render(true); }
 async function advance(){
   if (busy) return;
