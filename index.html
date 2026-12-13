@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e61f0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Hearsh Oberoi for Flashfood</title>
 <meta name="description" content="Director of Product, Shopper: a proposal of eight upgrades to the Flashfood app, with a working prototype.">
@@ -967,21 +968,36 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 .hero.off .hx-grid,.hero.off .hx-band{visibility:hidden}
 @media (max-width:760px){
   /* svh = the height you can actually see while the browser toolbar is showing */
-  .hero{height:130vh;height:130svh}.hx-pin,.why-pin,.chg-pin{height:100vh;height:100svh}
+  .hero,.hx-pin{height:100vh;height:100svh}.hx-pin{position:relative}
+  /* deal tapes: the browser runs these on its own, so they stay smooth while you scroll */
+  .hx-row{width:max-content;animation:tape 62s linear infinite}.hx-row[data-dir="-1"]{animation-direction:reverse}
+  .hero.off .hx-row{animation-play-state:paused}
+  @keyframes tape{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 14px),0,0)}}
+  #heroPhone{transform:rotate(-9deg)}
+  .hx-band{box-shadow:0 6px 14px rgba(3,39,66,.22)}
+  /* hello: text is there from the start; the photo tips into place once and never covers it */
+  .me{padding:64px 0 44px}.me-l{opacity:1;transform:none}.me-pt{opacity:1;transform:none;transition:none}
+  .pola{transform:translateY(26px) rotate(4deg);transition:transform .7s cubic-bezier(.2,.9,.25,1)}.me.in .pola{transform:rotate(-3deg)}
   .hx-grid{padding-top:10svh}.hx-band.mint{bottom:7svh}.hx-band.navy{bottom:10svh}
-  .why{height:170vh;height:170svh}.chg{height:150vh;height:150svh}
+  .why,.chg{height:auto;overflow-x:hidden;overflow-x:clip}.why-pin,.chg-pin{position:relative;height:auto;overflow:visible}
+  .why-pin{padding:56px 0 48px}.chg-pin{padding:72px 0 64px}
+  .why-shake{will-change:auto}.why-wd{transform:scale(1.5) rotate(var(--r,0deg))}.why-wd.w2{transition-delay:.12s}.why-wd.w3{transition-delay:.24s}
+  .rs-c{transform:translateY(14px);transition:opacity .3s ease-out,transform .4s cubic-bezier(.2,.8,.2,1)}.rs-ic{transition-delay:80ms}
+  .chg-hd .cw{opacity:.4}
+  [data-reveal]{opacity:1;transform:none;transition:none}
   .hx-phone{box-shadow:0 24px 40px rgba(3,39,66,.35)}.hx-float{box-shadow:0 10px 22px rgba(3,39,66,.25)}
   .wm picture{position:absolute;inset:0;animation:wmIn .7s cubic-bezier(.2,.8,.2,1) .15s both}
   @keyframes wmIn{from{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{clip-path:inset(0 0 0 0);transform:none}}
   .wm .wm-sharp{display:none}.wm.done #logoAnim{opacity:1}
   /* timeline: no pinning, so nothing can fall off the bottom on any phone */
-  .about{height:auto;padding:84px 0 60px}.ab-pin{position:static;height:auto;overflow:visible;display:block;padding-top:0}
+  .about{height:auto;padding:64px 0 40px}.ab-card{opacity:1;transform:none}.ab-pin{position:static;height:auto;overflow:visible;display:block;padding-top:0}
   .ab-sub{margin-bottom:30px}.ab-stops{gap:30px}.ab-vc{display:block!important}.ab-win{display:block;font-size:14px;margin-top:6px}
   /* prototype: phone on top, buttons always within reach */
   #tour{min-height:0;padding:14px 16px 24px;overflow-anchor:none}
   #tour .p4-mid{gap:10px}
   #tour .p4-plabel{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
-  #tour .p4-nav4{position:sticky;bottom:10px;z-index:60;margin:16px 0 0;padding:8px;gap:8px;background:#fff;border-radius:34px;box-shadow:0 10px 30px rgba(3,39,66,.35)}
+  #tour .p4-nav4{position:sticky;bottom:10px;z-index:60;margin:16px 0 0;padding:8px;gap:8px;background:var(--ff);border-radius:34px;box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 10px 26px rgba(3,39,66,.4)}
+  #tour .p4-nav4 .p4-btn{background:rgba(255,255,255,.2);color:#fff}#tour .p4-nav4 .p4-btn.p4-pri{background:#fff;color:var(--ff)}
   #tour button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   #tour .p4-nav4 .p4-btn{min-height:44px;padding:10px 15px;font-size:15px}
   #tour .p4-nav4 .p4-steps-btn{font-size:0;width:44px;padding:0;justify-content:center;align-items:center}
@@ -991,13 +1007,24 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
   #tour .p4-list button{min-height:44px;align-items:center;font-size:15px}
   .lk-n,.lk-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.lk-n{background:rgba(246,247,250,.88)!important}
   .sig .side{text-align:left}
-  .outro{padding:16vh 0 72px}
+  .outro{padding:88px 0 72px}.bye{margin-top:72px}
 }
 /* short screens: shrink the opening phone so all of it shows under the name */
 @media (max-width:520px){.hx-name,.hx-for{font-size:min(52px,13.2vw)}}
 @media (max-width:380px){.hx-float.dk{right:8%!important}}
-@media (max-width:520px) and (max-height:650px){.hx-stage{zoom:.57;margin-top:10px}}
-@media (max-width:520px) and (max-height:600px){.hx-grid{padding-top:7svh}.hx-stage{zoom:.5;margin-top:18px}}
+/* these follow a class set once from the toolbar-showing height, not a media query: that would flip, and jump, as the toolbar hides */
+@media (max-width:520px){
+  .h650 .hx-stage{transform:scale(.89);transform-origin:50% 0;margin-top:16px}
+  .h600 .hx-grid{padding-top:7svh}.h600 .hx-stage{transform:scale(.8);margin-top:28px}
+}
+@media (max-width:760px){.h650 #tour .p4-seg{display:none}}
+/* wide but short (an unfolded phone, or one on its side): name on the left, phone on the right */
+@media (min-width:521px) and (max-width:1099px) and (orientation:landscape){
+  .hx-grid{grid-template-columns:1.5fr 1fr;padding:14svh 5vw 0;gap:2vw}
+  .hx-name,.hx-for{font-size:min(68px,7vw)}.hx-tag{margin-left:52px}.hx-ptag{font-size:17px;padding:10px 18px 10px 32px}
+  .hx-stage,.h650 .hx-stage,.h600 .hx-stage{zoom:1;transform:scale(.56);transform-origin:50% 0;padding-top:0;margin-top:-4svh}
+  .hx-float.dk{right:-8%!important}
+}
 </style>
 </head>
 <body class="after">
@@ -1039,7 +1066,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
       <h2 class="hd me-hd">Hi, I'm <em>Hearsh.</em></h2>
       <p class="me-bio">Product leader from Toronto. I set the strategy and roadmap, and lead the teams behind two-sided marketplaces and consumer apps where timing is everything.</p>
     </div>
-    <div class="pola"><span class="tape"></span><div class="ph"><img src="img/me_square.jpg" alt="Hearsh crouching beside Dolce, a family dog, on a forest trail" loading="lazy"></div><div class="cap">Toronto trails</div></div>
+    <div class="pola"><span class="tape"></span><div class="ph"><img src="img/me_square.jpg" alt="Hearsh crouching beside Dolce, a family dog, on a forest trail" decoding="async"></div><div class="cap">Toronto trails</div></div>
     <ul class="me-pts">
       <li class="me-pt"><span class="me-ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span><b>8+ years</b> building and scaling consumer shopping apps.</span></li>
       <li class="me-pt"><span class="me-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3 3.5 9.8 0 12.8M18.4 5.6c-3.5 3-3.5 9.8 0 12.8"/></svg></span><span><b>Toronto born and raised.</b> Lifelong Raptors fan who still talks about Vince Carter and the 2019 run.</span></li>
@@ -1058,9 +1085,9 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
       <div class="ab-line"><div class="ab-fill"></div></div>
       <div class="ab-stops">
         <div class="ab-stop"><div class="ab-node tagn"><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg></div><div class="ab-card"><div class="ab-yr">2015 to 2023</div><div class="ab-co">Multichannel E&#8209;Commerce Business</div><div class="ab-ro">Founder &amp; CEO</div><div class="ab-st"><b>$5M+</b><span>in sales in<br>its peak year</span></div><p class="ab-win">Selling limited, time-sensitive inventory.</p></div></div>
-        <div class="ab-stop"><div class="ab-node"><img loading="lazy" decoding="async" src="img/co_solesavy.jpg" alt="SoleSavy"></div><div class="ab-card"><div class="ab-yr">2019 to 2025</div><div class="ab-co">SoleSavy</div><div class="ab-what">Subscription-based commerce platform for limited-release products.</div><div class="ab-ro">Employee #2 to Senior PM</div><div class="ab-st"><b>$10M+</b><span>ARR, and a<br>$12M Series A</span></div><p class="ab-win">Took the DROPS app from 0 to 1 and made SoleSavy a top-15 grossing iOS shopping app.</p><p class="ab-vc"><b>Backed by</b>Bessemer Venture Partners, Shopify President Harley Finkelstein and Jason Calacanis’s LAUNCH</p></div></div>
-        <div class="ab-stop"><div class="ab-node"><img loading="lazy" decoding="async" src="img/co_mynaswap.jpg" alt="MynaSwap"></div><div class="ab-card"><div class="ab-yr">2025 to 2026</div><div class="ab-co">MynaSwap</div><div class="ab-what">Blockchain-powered trading and vaulting platform for sports cards and collectibles</div><div class="ab-ro">Senior Product Manager</div><div class="ab-st"><b>+26%</b><span>checkout<br>conversion</span></div><p class="ab-win">Grew inbound supply 400% and set the roadmap with the CEO.</p><p class="ab-vc"><b>Backed by</b>K5 Global, Polygon Studios, Avalanche’s Blizzard Fund, and NFL players Odell Beckham Jr. and Kyler Murray</p></div></div>
-        <div class="ab-stop ff"><div class="ab-node bk"><img loading="lazy" decoding="async" src="img/ff_basket.png" alt=""></div><div class="ab-card"><div class="ab-yr">Where I want to go next</div><img class="ab-ffw" src="img/logo_crop.png" alt="Flashfood"><div class="ab-ro">Director of Product, Shopper</div></div></div>
+        <div class="ab-stop"><div class="ab-node"><img decoding="async" src="img/co_solesavy.jpg" alt="SoleSavy"></div><div class="ab-card"><div class="ab-yr">2019 to 2025</div><div class="ab-co">SoleSavy</div><div class="ab-what">Subscription-based commerce platform for limited-release products.</div><div class="ab-ro">Employee #2 to Senior PM</div><div class="ab-st"><b>$10M+</b><span>ARR, and a<br>$12M Series A</span></div><p class="ab-win">Took the DROPS app from 0 to 1 and made SoleSavy a top-15 grossing iOS shopping app.</p><p class="ab-vc"><b>Backed by</b>Bessemer Venture Partners, Shopify President Harley Finkelstein and Jason Calacanis’s LAUNCH</p></div></div>
+        <div class="ab-stop"><div class="ab-node"><img decoding="async" src="img/co_mynaswap.jpg" alt="MynaSwap"></div><div class="ab-card"><div class="ab-yr">2025 to 2026</div><div class="ab-co">MynaSwap</div><div class="ab-what">Blockchain-powered trading and vaulting platform for sports cards and collectibles</div><div class="ab-ro">Senior Product Manager</div><div class="ab-st"><b>+26%</b><span>checkout<br>conversion</span></div><p class="ab-win">Grew inbound supply 400% and set the roadmap with the CEO.</p><p class="ab-vc"><b>Backed by</b>K5 Global, Polygon Studios, Avalanche’s Blizzard Fund, and NFL players Odell Beckham Jr. and Kyler Murray</p></div></div>
+        <div class="ab-stop ff"><div class="ab-node bk"><img decoding="async" src="img/ff_basket.png" alt=""></div><div class="ab-card"><div class="ab-yr">Where I want to go next</div><img class="ab-ffw" src="img/logo_crop.png" alt="Flashfood"><div class="ab-ro">Director of Product, Shopper</div></div></div>
       </div>
     </div>
   </div></div>
@@ -1071,8 +1098,8 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
   <div class="why-pin"><div class="why-shake"><div class="why-stack">
     <h2 class="sr">Why Flashfood?</h2>
     <div class="why-wd w1" aria-hidden="true">Why</div>
-    <div class="why-wd w2" aria-hidden="true"><img loading="lazy" decoding="async" src="img/why_flash.png" alt=""></div>
-    <div class="why-wd w3" aria-hidden="true"><img loading="lazy" decoding="async" src="img/why_food.png" alt=""><span class="q">?</span></div>
+    <div class="why-wd w2" aria-hidden="true"><img decoding="async" src="img/why_flash.png" alt=""></div>
+    <div class="why-wd w3" aria-hidden="true"><img decoding="async" src="img/why_food.png" alt=""><span class="q">?</span></div>
   </div></div></div>
 </section>
 
@@ -1757,10 +1784,12 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOB = () => innerWidth <= 760;
 const svhNow = () => { const d = document.createElement("div"); d.style.cssText = "position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden"; document.documentElement.append(d); const h = d.offsetHeight; d.remove(); return h || window.innerHeight; };
 let SVH = MOB() ? svhNow() : window.innerHeight, lastW = innerWidth;
+const sizeClass = () => [650, 600].forEach(h => document.documentElement.classList.toggle("h" + h, MOB() && SVH <= h));
+sizeClass();
 const resizers = [], onResize = f => resizers.push(f);
 addEventListener("resize", () => {
   if (MOB() && innerWidth === lastW) return;
-  lastW = innerWidth; SVH = MOB() ? svhNow() : window.innerHeight; resizers.forEach(f => f());
+  lastW = innerWidth; SVH = MOB() ? svhNow() : window.innerHeight; sizeClass(); resizers.forEach(f => f());
 });
 
 /* ---------- walkthrough steps ---------- */
@@ -2150,7 +2179,16 @@ const FLOATS = [...document.querySelectorAll(".hx-float")];
 function kick(){ lastMove = performance.now(); if (!looping){ looping = true; frame.t = 0; requestAnimationFrame(frame); } }
 addEventListener("scroll", kick, {passive:true}); onResize(kick);
 function frame(now){
-  const y = scrollY, mob = MOB();
+  const y = scrollY;
+  if (MOB()){   // phones: nothing follows the finger. The page just scrolls; only the top bar comes and goes
+    if (!heroH) heroH = $("intro").offsetHeight;
+    $("intro").classList.toggle("off", y > heroH + 60);
+    const tr = $("tour").getBoundingClientRect();
+    $("nav").classList.toggle("show", y > heroH * .8 && !(tr.top <= 60 && tr.bottom >= VH - 60));
+    arrowFrame();
+    if (now - lastMove < 300) requestAnimationFrame(frame); else looping = false;
+    return;
+  }
 
   // hero: phone straightens, floats drift, tapes run, tag swings on its string
   if (!heroH) heroH = $("intro").offsetHeight;
@@ -2159,7 +2197,7 @@ function frame(now){
   const dt = Math.min(50, now - (frame.t || now)); frame.t = now;
   heroVel += ((y - heroLastY) - heroVel) * .15; heroLastY = y;
   if (!REDUCED && heroOn){
-    $("heroPhone").style.transform = `rotate(${-9 + 9*ip}deg) translateY(${-ip*40}px)${mob ? "" : ` scale(${1 + ip*.06})`}`;
+    $("heroPhone").style.transform = `rotate(${-9 + 9*ip}deg) translateY(${-ip*40}px) scale(${1 + ip*.06})`;
     FLOATS.forEach(f => f.style.transform = `translate(${f.dataset.fx*ip}px, ${f.dataset.fy*ip}px)`);
     const boost = 1 + Math.min(12, Math.abs(heroVel) * .6);
     heroRows.forEach((row, k) => {
@@ -2242,8 +2280,8 @@ kick();
       P = cl(p * 1.6); A = cl(p * 2.2 - .7);
       pts.forEach((el, i) => el.classList.toggle("on", p > .5 + i * .08));
     } else {
-      P = cl((vh * .95 - r.top) / (vh * .7)); A = cl((vh * .95 - r.top) / (vh * .35));
-      pts.forEach(el => el.classList.toggle("on", el.getBoundingClientRect().top < vh * .9));
+      if (r.top < vh * .6) sec.classList.add("in");   // phones: the photo settles into its place once, the text is simply there
+      return;
     }
     sec.style.setProperty("--p", P.toFixed(3)); sec.style.setProperty("--a", A.toFixed(3));
   }
@@ -2258,6 +2296,7 @@ kick();
   function upd(){
     busy = false;
     const r = sec.getBoundingClientRect(), vh = SVH;
+    if (MOB()){ if (r.top < vh * .9) words.forEach(el => el.classList.add("on")); return; }
     if (r.bottom < 0 || r.top > vh) return;
     const p = Math.max(0, Math.min(1, -r.top / (r.height - vh)));
     words.forEach((el, i) => {
@@ -2294,8 +2333,8 @@ kick();
   function upd(){ tick=false; const vh=SVH, mob=innerWidth<=760;
     (mob?cards.map(c=>[c]):[cards]).forEach(u=>{
       const r=(mob?u[0]:u[0].parentNode).getBoundingClientRect();
-      if(r.top<vh*.75&&r.bottom>vh*.2) u.forEach(c=>c.classList.add("on"));
-      else if(r.top>vh||r.bottom<0) u.forEach(c=>c.classList.remove("on"));
+      if(r.top<vh*(mob?1:.75)&&(mob||r.bottom>vh*.2)) u.forEach(c=>c.classList.add("on"));
+      else if(!mob&&(r.top>vh||r.bottom<0)) u.forEach(c=>c.classList.remove("on"));
     });
   }
   addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
@@ -2308,6 +2347,7 @@ kick();
   const w=[...sec.querySelectorAll(".cw")], nx=sec.querySelector(".chg-next");
   let tick=false;
   function upd(){ tick=false; const r=sec.getBoundingClientRect(), vh=SVH;
+    if(MOB()){ if(r.top<vh*.8&&!w[0].classList.contains("on")){ w.forEach((e,i)=>{e.style.transitionDelay=i*35+"ms";e.classList.add("on");}); nx.classList.add("on"); } return; }
     const p=Math.min(1,Math.max(0,(-r.top+vh*.35)/(r.height-vh*.65)));
     const lit=Math.round(p/.75*w.length);
     w.forEach((e,i)=>e.classList.toggle("on",i<lit));
@@ -2408,7 +2448,7 @@ function render(animIn){
   const isA = mode === "a";
   $("tour").classList.toggle("is-a", isA);
   $("st4").textContent = isA ? "✦ Proposed" : "Today";
-  $("pl4").innerHTML = MOB() ? d.t : isA ? "✦ My proposed version" : "Flashfood app today";
+  $("pl4").innerHTML = MOB() ? (isA ? "✦ " : "") + d.t : isA ? "✦ My proposed version" : "Flashfood app today";
   $("b4").innerHTML = bodyText(d);
   $("next4").textContent = mode === "b" ? "See proposed →" : (ci === T - 1 ? "Where I'd start ↓" : "Next step →");
   $("prev4").disabled = ci === 0 && mode === "b";
@@ -2463,7 +2503,7 @@ function fit4(){
   const vw = innerWidth, vh = SVH, mob = vw <= 760;
   const bar = q("#tour .p4-nav4");                       // phones: Back / All steps / Next become a bar that stays at the bottom
   if (mob) $("tour").insertBefore(bar, $("tourMore")); else q("#tour .p4-card").append(bar);
-  const s = mob ? Math.min((vw - 32) / 393, Math.max(.5, (vh - 206) / 852))
+  const s = mob ? Math.min((vw - 32) / 393, Math.max(.44, (vh - (vh <= 650 ? 146 : 206)) / 852))
                : Math.min(clamp((vh - 235) / 852, .45, 1), vw <= 1100 ? (vw - 440 - 96) / 393 : 9);
   pvEl.style.width = 393*s + "px"; pvEl.style.height = 852*s + "px"; pvIn.style.transform = `scale(${s})`;
 }
@@ -2533,10 +2573,10 @@ fit4(); render();
     const r = sec.getBoundingClientRect(), vh = SVH, pin = innerWidth > 760 && !reduce;
     if (!pin){   // phones and reduced motion: no toss, just the slide
       const p = reduce ? 1 : cl((vh - r.top) / Math.max(1, r.height - 40));
-      const n = W.length, a = cl(p / .45) * (n + 4);
+      const n = W.length, a = cl(p / .34) * (n + 4);
       W.forEach((w, k) => { const q = ease(cl((a - k) / 4)); w.style.transform = q >= 1 ? "" : `translateY(${(1 - q) * 110}%)`; });
-      M.forEach((m, i) => { const q = cl((p - .45) / .2 * M.length - i); m.style.backgroundSize = `${q * 100}% 100%`; m.classList.toggle("on", q > .55); });
-      const s = ease(cl((p - .6) / .2)); [bye, end, bag].forEach(e => { e.style.opacity = s; e.style.transform = ""; }); build(1);
+      M.forEach((m, i) => { const q = cl((p - .34) / .12 * M.length - i); m.style.backgroundSize = `${q * 100}% 100%`; m.classList.toggle("on", q > .55); });
+      const s = ease(cl((p - .4) / .12)); [bye, end, bag].forEach(e => { e.style.opacity = s; e.style.transform = ""; }); build(1);
       return;
     }
     const p = cl(-r.top / (r.height - vh));
