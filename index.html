@@ -1069,6 +1069,77 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
   .hx-stage,.h650 .hx-stage,.h600 .hx-stage{zoom:1;transform:scale(.56);transform-origin:50% 0;padding-top:0;margin-top:-4svh}
   .hx-float.dk{right:-8%!important}
 }
+/* ---------- phones: the prototype takes over the whole screen and runs like the app ---------- */
+#appm,.ap-hd,.ap-open{display:none}
+@media (max-width:760px){
+  #tour .p4-card,#tour .p4-seg,#tour .p4-plabel,#tour .p4-list,#tour .p4-nav4,#tour .tour-more{display:none!important}
+  #tour{text-align:center;padding:34px 20px 34px;color:#fff}
+  .ap-hd{display:block}.ap-hd h2{font-size:clamp(38px,11.5vw,52px);line-height:1;letter-spacing:-.045em;font-weight:900;margin:0}
+  .ap-hd p{font-size:16.5px;line-height:1.4;margin:10px auto 18px;max-width:330px}
+  #tour .p4-pv{cursor:pointer;border-radius:0;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  .ap-open{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:5;margin:-26px auto 0;width:min(300px,100%);min-height:58px;border:0;border-radius:40px;background:var(--mint);color:var(--navy);font-family:inherit;font-size:18px;line-height:1;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(3,39,66,.35)}
+  .ap-open:active{transform:scale(.97)}
+}
+html.ap-on{overflow:hidden!important;scroll-snap-type:none!important}
+html.ap-on #appm{display:flex}
+html.ap-on,html.ap-on body{background:var(--navy)!important}html.ap-on body>*:not(#appm){visibility:hidden!important}   /* so nothing blue shows around the browser's own bar */
+#appm{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:100000;flex-direction:column;background:var(--navy);overflow:hidden;-webkit-text-size-adjust:100%}
+#appm button{font-family:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ap-top{flex:none;height:46px;display:flex;align-items:center;gap:12px;padding:0 6px 0 14px;color:#fff;touch-action:none;position:relative;z-index:5}
+.ap-prog{flex:1;display:flex;gap:3px}.ap-prog i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.24);transition:background .3s}.ap-prog i.on{background:var(--mint)}.ap-prog i.half{background:linear-gradient(90deg,var(--mint) 50%,rgba(255,255,255,.24) 50%)}
+.ap-n{font-size:13px;font-weight:700;white-space:nowrap}
+#appm .ap-go{display:none;background:var(--mint);color:var(--navy);font-size:14px;font-weight:800;border-radius:20px;min-height:34px;padding:0 14px;white-space:nowrap}
+#appm .ap-x{background:none;color:#fff;font-size:14px;font-weight:700;min-height:44px;padding:0 10px}
+#appm.free .ap-go{display:block;margin-right:auto}#appm.free .ap-prog,#appm.free .ap-n{display:none}
+.ap-app{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;border-radius:16px 16px 0 0}
+/* the prototype phone, without the drawn phone around it */
+#appm .phone{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;transform:none!important}
+#appm .phone .island,#appm .phone .status,#appm .phone .homebar,#appm .lk-st,#appm .lk-bar,#appm .lk-touch{display:none}
+#appm .phone .screen{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:8px}
+#appm #home{padding-top:0}#appm .tophdr{padding-top:8px}#appm #store{padding-top:0}
+#appm .sheet{overscroll-behavior:contain}#appm .isheet{top:26px}#appm .ibody{overscroll-behavior:contain}
+#appm .tabs{height:calc(62px + env(safe-area-inset-bottom));padding-top:8px}#appm .toast{bottom:84px}
+#appm .ifoot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#appm .hsearch{cursor:text;min-height:44px}#appm .hsearch .hx{flex:none;width:48px;height:44px;margin:-11px -12px -11px 0;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.ap-in{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;font-family:inherit;font-size:16px;line-height:1.2;font-weight:600;color:var(--ink);padding:0}
+/* lock screen: the alert opens the app */
+#appm .lk{border-radius:0;pointer-events:auto}#appm .lk-lock{background-size:cover;background-position:50% -72px}
+#appm .lk-n{top:clamp(14px,calc(100% - 502px),196px);cursor:pointer;animation:apDrop .6s cubic-bezier(.2,.9,.25,1) .25s both}
+@keyframes apDrop{from{opacity:0;transform:translateY(-60px) scale(.94)}to{opacity:1;transform:none}}
+#appm .lk-app.go{opacity:1;transition:left .42s cubic-bezier(.3,.8,.2,1),top .42s cubic-bezier(.3,.8,.2,1),width .42s cubic-bezier(.3,.8,.2,1),height .42s cubic-bezier(.3,.8,.2,1),border-radius .42s}
+#appm .lk.bye{opacity:0;transition:opacity .28s}
+/* pop-ups */
+.ap-shade{position:absolute;inset:0;z-index:400;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .25s;touch-action:none}
+.ap-shade.on{opacity:1;pointer-events:auto}
+.ap-ring{position:absolute;border-radius:16px;box-shadow:0 0 0 3px var(--mint),0 0 0 3000px rgba(3,24,42,.5)}
+.ap-ring::after{content:"";position:absolute;inset:-3px;border-radius:18px;border:3px solid var(--mint);animation:apPulse 1.8s ease-out infinite}
+@keyframes apPulse{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.03,1.1)}}
+.ap-card{position:absolute;left:10px;right:10px;z-index:410;background:#fff;color:var(--navy);border-radius:24px;padding:12px 15px 13px;box-shadow:0 10px 30px rgba(3,24,42,.35);opacity:0;pointer-events:none;transform:translateY(16px) scale(.97);transition:opacity .22s,transform .32s cubic-bezier(.2,1.2,.4,1);max-height:80%;overflow-y:auto;overscroll-behavior:contain;max-width:480px;margin:0 auto;text-align:left}
+.ap-card.low{bottom:calc(10px + env(safe-area-inset-bottom))}.ap-card.high{top:10px;transform:translateY(-16px) scale(.97)}
+.ap-card.on{opacity:1;pointer-events:auto;transform:none}
+.ap-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:5px}
+.ap-tg{display:inline-grid;grid-template-columns:1fr 1fr;background:#e9ecf5;border-radius:30px;padding:3px;flex:none}
+#appm .ap-tg button{min-height:40px;padding:0 13px;border-radius:24px;border-radius:18px;background:none;font-size:13.5px;font-weight:800;color:var(--mute)}
+#appm .ap-tg button.on{background:#fff;color:var(--navy)}#appm .ap-tg button.on.a{background:var(--mint)}
+#appm .ap-try{display:inline;position:relative;background:none;color:var(--ff);font-size:inherit;line-height:inherit;font-weight:800;min-height:0;padding:0;white-space:nowrap}#appm .ap-try::after{content:"";position:absolute;inset:-12px -14px}
+.ap-card h3{font-size:20px;line-height:1.1;letter-spacing:-.03em;font-weight:900;color:var(--ff);margin:3px 0 0}
+.ap-card p{font-size:14.5px;line-height:1.36;margin:0;font-weight:400}
+.ap-mv{margin-top:7px;padding-top:7px;border-top:1px solid var(--hair);font-size:13px;line-height:1.4;font-weight:400}
+.ap-mv b{font-weight:800;margin-right:3px}.ap-mv em{display:inline-block;font-style:normal;font-weight:800;font-size:12px;line-height:1.3;background:#dff6ea;color:#12633d;border-radius:20px;padding:2px 9px;margin-right:4px}
+.ap-bt{display:flex;gap:8px;margin-top:9px}
+#appm .ap-bt>button{min-height:46px;border-radius:30px;font-size:15.5px;font-weight:800;padding:0 16px;white-space:nowrap}#appm .ap-bt .bk,#appm .ap-bt .fr{background:var(--lav);color:var(--navy)}
+#appm .ap-bt .nx{flex:1;background:var(--ff);color:#fff}
+@media (max-height:600px){.ap-card{padding:12px 14px}.ap-card h3{font-size:19px}.ap-card p{font-size:13.5px;line-height:1.33}.ap-mv{font-size:12.5px;line-height:1.4;margin-top:6px;padding-top:6px}.ap-bt{margin-top:8px}}
+/* iPhones zoom the page in when a smaller text box is tapped, so every box stays at 16px or more */
+#appm input{font-size:16px!important}
+#appm .hsearch:not(:has(.hx)) .ap-dot{right:4px!important}
+/* exploring: new things carry a mark you can tap */
+#appm .ap-dot{position:absolute;z-index:20;width:44px;height:44px;padding:0;background:none;display:flex;align-items:center;justify-content:center}
+.ap-dot span{width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--navy);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(3,39,66,.35);animation:apBeat 1.9s ease-in-out infinite}
+@keyframes apBeat{50%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){#appm *,#appm *::after{animation:none!important;transition:none!important}}
+#appm #isheet .ibody .disc:has(+ *){margin-top:4px!important;padding-top:8px}
+
 </style>
 </head>
 <body class="after">
@@ -1201,6 +1272,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
 <i class="stop" aria-hidden="true"></i>
 <section id="tour" aria-label="The prototype: today vs. proposed">
   <div id="tourDim"></div>
+  <div class="ap-hd"><h2>Try the app.</h2><p>It opens full screen. Every new feature tells you why it's there and what it moves.</p></div>
   <div class="p4-g4">
     <div class="p4-list" id="list4"></div>
     <div class="p4-mid"><div class="p4-plabel" id="pl4"></div><div class="p4-pv" id="pv4"></div>
@@ -1210,6 +1282,7 @@ ul.val .vt{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;col
       <div class="p4-nav4"><button class="p4-btn" id="prev4">← Back</button><button class="p4-btn" id="restart4" hidden>↺ Start over</button><button class="p4-btn p4-steps-btn" id="stepsBtn">☰ All steps</button><button class="p4-btn p4-pri" id="next4"></button></div>
     </div>
   </div>
+  <button class="ap-open" id="apOpen" type="button">Open the app ↗</button>
   <div id="live" aria-hidden="true">
 <div class="phone" id="phone">
   <div class="island"></div>
@@ -2241,7 +2314,7 @@ function tieTag(now){
   $("tw").setAttribute("d", `M${tx},${ty} Q${(tx+hx)/2 - 4},${Math.max(ty, hy) + 10 + sway*2} ${hx},${hy}`);
 }
 // once the GIF animation has played (88 frames x 40ms), fade to the sharp press-kit wordmark
-(function(){ const a = $("logoAnim"), go = () => setTimeout(() => a.parentElement.classList.add("done"), REDUCED ? 0 : 3550);
+(function(){ const a = $("logoAnim"), go = () => setTimeout(() => a.closest(".wm").classList.add("done"), REDUCED ? 0 : 3550);
   a.complete ? go() : a.addEventListener("load", go); })();
 // opening phone: a still of the real prototype's store screen (upgraded version), built from the app's own parts
 (function buildHeroPhone(){
@@ -2537,6 +2610,8 @@ const bodyText = d => mode === "a"
   ? `<p class="p4-txt p4-fadein">${d.a}</p><div class="p4-why p4-fadein"><span class="mono">Why it's better</span>${d.why}</div><dl class="p4-foot p4-fadein"><div><dt>Moves</dt><dd>${(d.lock ? d.g : (GOAL[d.u] || [])).map(g => `<em class="gtag">${g}</em>`).join("")}</dd></div><div><dt>Test</dt><dd>${d.lock ? d.test : (TEST[d.u] || d.m)}</dd></div></dl>`
   : `<p class="p4-txt p4-fadein">${d.b}</p>`;
 function render(animIn){
+  if (APP_OPEN) return;
+  if (MOB()){ ci = 0; mode = "a"; animIn = false; }   // phones: just a preview; the full-screen app does the rest (appmode.js)
   const d = info(ci);
   $("s4").textContent = d.scr; $("t4").textContent = d.t;
   $("seg4").classList.toggle("a", mode === "a");
@@ -2590,6 +2665,7 @@ $("seg4").onclick = e => { const b = e.target.closest("button"); if (!b || b.dat
 
 /* jump here from the upgrades grid and roadmap (k = app step index) */
 function scrollToStep(k){
+  if (MOB()) return openApp(k + 1);
   go(k + 1); mode = "a"; render();
   const t = $("tour"); window.scrollTo({top: t.getBoundingClientRect().top + scrollY, behavior: "smooth"});
 }
@@ -2599,6 +2675,7 @@ function fit4(){
   const vw = innerWidth, vh = SVH, mob = vw <= 760;
   const bar = q("#tour .p4-nav4");                       // phones: Back / All steps / Next become a bar that stays at the bottom
   if (mob) $("tour").insertBefore(bar, $("tourMore")); else q("#tour .p4-card").append(bar);
+  if (mob){ const s = Math.min(.74, (vw - 70) / 393); pvEl.style.width = 393*s + "px"; pvEl.style.height = Math.min(852*s, Math.max(250, vh - 262)) + "px"; pvIn.style.transform = `scale(${s})`; return; }
   const s = mob ? Math.min((vw - 32) / 393, Math.max(.44, (vh - (vh <= 650 ? 146 : 206)) / 852))
                : Math.min(clamp((vh - 235) / 852, .45, 1), vw <= 1100 ? (vw - 440 - 96) / 393 : 9);
   pvEl.style.width = 393*s + "px"; pvEl.style.height = 852*s + "px"; pvIn.style.transform = `scale(${s})`;
@@ -2609,7 +2686,7 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight"){ e.preventDefault(); advance(); }
   if (e.key === "ArrowLeft"){ e.preventDefault(); goBack(); }
 });
-onResize(() => { fit4(); render(); });
+onResize(() => { if (APP_OPEN) return; fit4(); render(); });
 // draw the other screens ahead of time in small pieces, so tapping Next is instant
 function prewarm(){
   const todo = []; for (let k = 0; k < T; k++) todo.push([k, false], [k, true]);
@@ -2619,8 +2696,161 @@ function prewarm(){
     setTimeout(next, 90);
   })();
 }
-addEventListener("load", () => { fit4(); for (const k in cache) delete cache[k]; render(); setTimeout(prewarm, 1500); });
+addEventListener("load", () => { if (APP_OPEN) return; fit4(); for (const k in cache) delete cache[k]; render(); if (!MOB()) setTimeout(prewarm, 1500); });
 $("restart4").onclick = () => go(0);
+
+/* =========================================================
+   Phones: full-screen app mode. The live prototype moves out of its hidden holder and fills the browser;
+   pop-ups point at each new feature. Closing puts it back.
+   ========================================================= */
+let APP_OPEN = false;
+(function(){
+  const ap = document.createElement("div"); ap.id = "appm"; ap.setAttribute("role", "dialog"); ap.setAttribute("aria-modal", "true"); ap.setAttribute("aria-label", "The Flashfood prototype, full screen");
+  ap.innerHTML = `<div class="ap-top"><button class="ap-go"></button><div class="ap-prog">${"<i></i>".repeat(T)}</div><span class="ap-n"></span><button class="ap-x">Exit ✕</button></div>
+    <div class="ap-app"><div class="ap-shade"><i class="ap-ring"></i></div><div class="ap-card" aria-live="polite"></div></div>`;
+  document.body.append(ap);
+  const g = s => ap.querySelector(s), app = g(".ap-app"), shade = g(".ap-shade"), ring = g(".ap-ring"), card = g(".ap-card"), ph = $("phone"), home = ph.parentElement;
+  let i = 0, today = false, tok = 0, y0 = 0, after = null, els = [], lockOn = false;
+  const wait = ms => new Promise(r => setTimeout(r, REDUCED ? 0 : ms));
+  let padded = null;
+  const hide = () => { if (padded){ padded.style.paddingBottom = ""; padded = null; } shade.classList.remove("on"); card.classList.remove("on"); };
+  const setA = a => { A = a; document.body.classList.toggle("after", a); };
+
+  /* ---------- lock screen ---------- */
+  const lk = ph.querySelector(".lk"), lkN = ph.querySelector(".lk-n"), lkApp = ph.querySelector(".lk-app"), lkImg = ph.querySelector(".lk-lock");
+  const alertText = [["Flashfood", "2h ago", "Loblaws Glen Erin Market just uploaded new items. Check them out!"], [lkN.querySelector("b").textContent, "now", lkN.querySelector("p").textContent]];
+  function lock(on){
+    lockOn = on; lk.classList.toggle("gone", !on); lk.classList.remove("bye"); lkApp.classList.remove("go");
+    [lk, lkN, lkApp].forEach(e => e.style.cssText = ""); lkImg.style.transform = lkImg.style.filter = "";
+    const x = alertText[today ? 0 : 1]; lkN.querySelector("b").textContent = x[0]; lkN.querySelector("span").textContent = x[1]; lkN.querySelector("p").textContent = x[2];
+  }
+  async function openAlert(){
+    if (!lockOn) return; lockOn = false; const t = ++tok; hide(); today = false; setA(false); resetProto();
+    const a = lkN.getBoundingClientRect(), b = lk.getBoundingClientRect();
+    Object.assign(lkApp.style, {left: a.left - b.left + "px", top: a.top - b.top + "px", width: a.width + "px", height: a.height + "px"});
+    lkApp.offsetWidth; lkApp.classList.add("go"); Object.assign(lkApp.style, {left: 0, top: 0, width: "100%", height: "100%", borderRadius: 0});
+    await wait(560); if (t !== tok) return; lk.classList.add("bye"); await wait(300); if (t !== tok) return;
+    step(1, true);
+  }
+  lkN.addEventListener("click", () => { if (APP_OPEN) openAlert(); });
+
+  /* ---------- pop-ups ---------- */
+  const box = () => { const rs = els.map(e => e.getBoundingClientRect()), o = app.getBoundingClientRect();
+    const l = Math.min(...rs.map(r => r.left)) - o.left, t = Math.min(...rs.map(r => r.top)) - o.top;
+    return {l, t, r: Math.max(...rs.map(r => r.right)) - o.left, b: Math.max(...rs.map(r => r.bottom)) - o.top}; };
+  const scroller = e => { for (let p = e.parentElement; p && p !== ph; p = p.parentElement){ const o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 2) return p; } };
+  function fillCard(){
+    const d = info(i), mv = d.lock ? d.g : (GOAL[d.u] || []), test = d.lock ? d.test : TEST[d.u];
+    card.innerHTML = `<div class="ap-h"><h3>${d.t}</h3></div><p>${today ? d.b : `${d.why} <button class="ap-try">Try it ↗</button>`}</p>
+      ${today ? "" : `<div class="ap-mv"><b>Moves</b> ${mv.map(x => `<em>${x}</em>`).join("")}<br><b>Metrics</b> ${d.m}${test ? `<br><b>How I'd test it</b> ${test}` : ""}</div>`}
+      <div class="ap-bt">${i || !today ? `<button class="bk" aria-label="Back">←</button>` : ""}<div class="ap-tg"><button data-a="0" class="${today ? "on" : ""}">Today</button><button data-a="1" class="a ${today ? "" : "on"}">✦ New</button></div><button class="nx">${today ? "See new" : i === 0 ? "Open it" : i === T - 1 ? "Pay" : "Next"} →</button></div>`;
+    card.scrollTop = 0;
+  }
+  function place(){
+    const H = app.clientHeight, W = app.clientWidth, ch = card.offsetHeight, free = H - ch - 22, sc = els[0] && scroller(els[0]);
+    let b = box();
+    if (sc){                                                  // bring the new part into the space above the pop-up, which always stays at the bottom
+      const hd = sc.querySelector(".tophdr"), top = sc.getBoundingClientRect().top - app.getBoundingClientRect().top + (hd ? hd.offsetHeight : 0);
+      const want = Math.max(top + 8, Math.min(top + 64, free - (b.b - b.t) - 12)), by = b.t - want, room = sc.scrollHeight - sc.clientHeight - sc.scrollTop;
+      if (by > room){ padded = sc; sc.style.paddingBottom = parseFloat(getComputedStyle(sc).paddingBottom) + by - room + 2 + "px"; }
+      sc.scrollTop += by; b = box();
+    }
+    const high = b.b > free + 6 && b.t > ch + 18;            // feature sits at the bottom: the pop-up goes on top
+    card.classList.toggle("high", high); card.classList.toggle("low", !high);
+    const l = Math.max(5, b.l - 5), t = Math.max(5, b.t - 6), r = Math.min(W - 5, b.r + 5), bt = Math.min(H - 5, b.b + 6);
+    Object.assign(ring.style, {left: l + "px", top: t + "px", width: r - l + "px", height: bt - t + "px"});
+  }
+  // on a small screen, point at the exact new part and not the whole area around it
+  const FOCUS = STEPS.map(x => ({3: ["#storeList .hsearch", "#storeList .chips"], 8: ["#isheet .aibox"], 6: ["#isheet .ibody .disc", "#isheet .boxinfo"], 7: ["#stGrid .gcard .price", "#stGrid .gcard .low"]})[x.u] || (x.scr === "Store page" ? ["#stSort .sortrow"] : null));
+  async function step(k, old = false){
+    const t = ++tok; hide(); i = k; today = old; ap.classList.remove("free"); bar();
+    setA(!old); resetProto(); dots();
+    if (k === 0){ lock(true); els = [lkN]; }
+    else { lock(false); els = [].concat(STEPS[k-1].run()).filter(Boolean); const f = !old && FOCUS[k-1]; if (f){ const x = f.map(q).filter(Boolean); if (x.length) els = x; } }
+    await wait(k === 0 ? 950 : 380); const slides = (k ? $("isheet") : lkN).getAnimations();
+    await Promise.race([wait(500), Promise.all(slides.map(x => x.finished.catch(() => {})))]); if (t !== tok || !APP_OPEN) return;
+    slides.forEach(x => { try { x.finish(); } catch(e){} });   // a slow phone: end the slide before pointing at anything
+    fillCard(); place(); shade.classList.add("on");           // the feature first, then the explanation
+    await wait(old ? 150 : 420); if (t !== tok || !APP_OPEN) return; card.classList.add("on");
+  }
+  function finish(){
+    tok++; hide(); cartWith(K("fishballs")); openCheckout(); pay = "apple"; placeOrder(); const t = tok;
+    wait(700).then(() => { if (t !== tok || !APP_OPEN) return;
+      card.innerHTML = `<h3>That's all ${T}.</h3><p>Next up: which ones I'd build first, and how I'd check them with real data.</p><div class="ap-bt"><button class="fr">Keep exploring</button><button class="nx rm">See the plan →</button></div>`;
+      card.classList.remove("high"); card.classList.add("low", "on"); });
+  }
+  function explore(){
+    tok++; hide(); ap.classList.add("free"); AI_BOX = MEAL_ON = true;
+    if (today){ today = false; setA(true); if (i === 0) lock(true); }
+    rerender(); bar(); dots();
+  }
+  function bar(){ [...g(".ap-prog").children].forEach((e, k) => { e.classList.toggle("on", k < i || (k === i && !today)); e.classList.toggle("half", k === i && today); }); g(".ap-n").textContent = `${i + 1} of ${T}`; g(".ap-go").textContent = `✦ Back to the tour · ${i + 1} of ${T}`; }
+  card.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.a) return (b.dataset.a === "0") !== today ? step(i, !today) : null;
+    if (b.classList.contains("ap-try") || b.classList.contains("fr")) return explore();
+    if (b.classList.contains("bk")) return today ? step(i - 1) : step(i, true);
+    if (b.classList.contains("rm")) return close("roadmap");
+    if (today) return step(i); if (i === 0) return openAlert(); i === T - 1 ? finish() : step(i + 1, true); };
+  shade.onclick = () => today ? step(i) : explore();           // tap the app itself: on Today it shows the new version, on New the pop-up steps aside
+  g(".ap-go").onclick = () => step(i);
+
+  /* ---------- exploring: a mark on every new thing ---------- */
+  const at = u => STEPS.findIndex(s => s.u === u) + 1;
+  const MARKS = [["#storeList .hsearch", 3, "right:52px;top:0"], ["#storeList .storeblock:not(.soldrow):not(.sgroup) .hscroll", 2, "left:101px;top:0"], ["#storeList .soldrow", 1, "left:30px;top:-6px"],
+    ["#isheet .aibox", 8, "right:4px;top:-14px"], ["#stSort", 2, "right:2px;top:-16px", 1], ["#stGrid .gcard .low", 7, "left:66px;top:-15px"], ["#cart .meal", 13, "right:4px;top:-16px"], ["#checkout .express", 4, "right:6px;top:0"]];
+  function dots(){
+    const on = APP_OPEN && ap.classList.contains("free");
+    ph.querySelectorAll(".ap-dot").forEach(d => { if (!on) d.remove(); }); if (!on) return;
+    const hx = ph.querySelector(".hsearch .hx"); if (hx) hx.onclick = ev => { ev.stopPropagation(); SEARCH_Q = ""; renderHome(); };   // its own target, so a finger never lands on the mark next to it
+    MARKS.forEach(([s, u, css, sort]) => { const e = ph.querySelector(s); if (!e || e.querySelector(":scope > .ap-dot")) return;
+      const k = u === 2 ? STEPS.findIndex(x => x.u === 2 && (x.scr === "Store page") === !!sort) + 1 : u === 1 ? STEPS.findIndex(x => x.u === 1) + 1 : at(u);
+      e.style.position = "relative"; const b = document.createElement("div"); b.className = "ap-dot"; b.setAttribute("role", "button"); b.setAttribute("aria-label", "Why this is new: " + info(k).t); b.style.cssText = css; b.innerHTML = "<span>✦</span>";
+      b.onclick = ev => { ev.stopPropagation(); ev.preventDefault(); step(k); }; e.append(b); });
+  }
+  let q0 = 0; new MutationObserver(() => { if (APP_OPEN && ap.classList.contains("free")){ cancelAnimationFrame(q0); q0 = requestAnimationFrame(dots); } }).observe(ph, {childList: true, subtree: true});
+
+  /* ---------- a search box you can really type in ---------- */
+  function results(){                                         // redraw everything under the search box without touching it
+    const list = $("storeList"), keep = list.querySelector(".hsearch"), tmp = document.createElement("div");
+    list.id = ""; tmp.id = "storeList"; tmp.hidden = true; list.after(tmp); renderHome(); tmp.remove(); tmp.id = ""; list.id = "storeList";
+    [...list.children].forEach(c => { if (c !== keep) c.remove(); }); [...tmp.children].forEach(c => { if (!c.classList.contains("hsearch")) list.append(c); });
+  }
+  ph.addEventListener("click", e => {
+    const s = APP_OPEN && e.target.closest(".hsearch"); if (!s || e.target.closest(".ap-in")) return;
+    if (e.target.closest(".hx")){ SEARCH_Q = ""; renderHome(); return; }
+    s.innerHTML = s.querySelector("svg").outerHTML + `<input class="ap-in" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Try “chicken” or “cheese”" aria-label="Search every store"><span class="hx">×</span>`;
+    const n = s.querySelector("input"); n.value = SEARCH_Q; n.focus();
+    n.oninput = () => { SEARCH_Q = n.value.trim().replace(/[<>&"]/g, ""); results(); }; n.onkeydown = ev => { ev.stopPropagation(); if (ev.key === "Enter") n.blur(); };
+  });
+  const conf0 = renderConfirm;                                // the order screen isn't one of the ideas, so show today's
+  renderConfirm = () => { if (!APP_OPEN) return conf0(); const a = A; A = false; conf0(); A = a; };
+
+  /* ---------- open and close ---------- */
+  const from = () => { const r = $("pv4").getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight ? "inset(100% 0 0 0 round 30px)" : `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 30px)`; };
+  window.openApp = function(k = 0){
+    if (APP_OPEN) return; APP_OPEN = true; y0 = scrollY; after = null; gliding++;
+    const clip = from(); app.prepend(ph); document.documentElement.classList.add("ap-on");
+    ap.requestFullscreen?.({navigationUI: "hide"}).catch(() => {});      // Android hides the address bar; iPhone Safari has no such option
+    history.pushState({app: 1}, "");
+    if (!REDUCED) ap.animate([{clipPath: clip, opacity: .4}, {clipPath: "inset(0 0 0 0 round 0px)", opacity: 1}], {duration: 460, easing: "cubic-bezier(.3,.8,.2,1)"});
+    step(k, true); g(".ap-x").focus({preventScroll: true});
+  };
+  function shut(){
+    if (!APP_OPEN) return; tok++; hide(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    const done = () => { APP_OPEN = false; ap.classList.remove("free"); dots(); today = false; lock(true); lk.classList.add("gone"); setA(true); resetProto(); home.prepend(ph);
+      const root = document.documentElement; root.classList.remove("ap-on"); root.style.scrollSnapType = "none"; window.scrollTo({top: y0, behavior: "instant"});
+      for (const c in cache) delete cache[c]; fit4(); render();
+      if (after) requestAnimationFrame(() => glideTo($(after))); else setTimeout(() => root.style.scrollSnapType = "", 60); };
+    if (REDUCED || after) return done();
+    ap.animate([{clipPath: "inset(0 0 0 0 round 0px)", opacity: 1}, {clipPath: from(), opacity: 0}], {duration: 300, easing: "ease-in"}).onfinish = done;
+  }
+  function close(to){ after = to || null; history.back(); setTimeout(shut, 350); }   // the phone's own Back does the same thing
+  addEventListener("popstate", shut);
+  g(".ap-x").onclick = () => close();
+  addEventListener("keydown", e => { if (APP_OPEN && e.key === "Escape") close(); });
+  $("apOpen").onclick = () => openApp(0);
+  $("pv4").addEventListener("click", () => { if (MOB()) openApp(0); });
+})();
 
 fit4(); render();
 /* ending transition, tied to scroll */
