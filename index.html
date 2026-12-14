@@ -620,15 +620,15 @@ body{font-family:var(--sans);color:var(--navy);background:var(--ff);-webkit-font
 .q9x-top{position:relative;width:84px;height:84px}
 .q9x .q9r-n{left:0;top:0}
 .q9x circle.on{stroke-dasharray:0 90;stroke:var(--mint)}
-.q9x:not(.seqd).go circle.on{stroke-dasharray:var(--to) 90;stroke:var(--col);transition:stroke-dasharray 1.1s cubic-bezier(.4,.1,.2,1) var(--rd),stroke 1.1s linear var(--rd)}
+.q9x:not(.seqd) .go circle.on{stroke-dasharray:var(--to) 90;stroke:var(--col);transition:stroke-dasharray 1.1s cubic-bezier(.4,.1,.2,1),stroke 1.1s linear}
 .q9x-c b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--navy);margin-top:12px;transition:color .3s}
 .q9x-c ul{list-style:none;margin-top:8px}
 .q9x-c li{display:flex;gap:10px;font-size:13.5px;line-height:1.4;padding:6px 0;color:var(--navy)}
 .q9x-c li em{flex:none;width:18px;height:18px;border-radius:6px;border:2px solid var(--hair);margin-top:1px;position:relative;transition:background .2s,border-color .2s}
 .q9x-c li em:after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
-.q9x-c li.t em,.q9x:not(.seqd).go li em{background:var(--mint);border-color:var(--mint)}
-.q9x-c li.t em:after,.q9x:not(.seqd).go li em:after{transform:rotate(45deg) scale(1)}
-.q9x:not(.seqd).go li em,.q9x:not(.seqd).go li em:after{transition-delay:var(--d)}
+.q9x-c li.t em,.q9x:not(.seqd) .go li em{background:var(--mint);border-color:var(--mint)}
+.q9x-c li.t em:after,.q9x:not(.seqd) .go li em:after{transform:rotate(45deg) scale(1)}
+.q9x:not(.seqd) .go li em,.q9x:not(.seqd) .go li em:after{transition-delay:var(--d)}
 @media (max-width:760px){ .q9x{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .q9x circle.on{stroke-dasharray:var(--to) 90!important;stroke:var(--col)!important;transition:none!important}.q9x li em{background:var(--mint)!important;border-color:var(--mint)!important}.q9x li em:after{transform:rotate(45deg) scale(1)!important} }
 /* switcher (preview only) */
@@ -2064,7 +2064,7 @@ function q9HTML(v){
   if (v === "track") return `${Q9_HEAD}<div class="q9t">${Q2.map((q, i) => `<div class="q9t-s"><div class="q9t-n">${Q9_DAYS[i]}<small>days</small></div><i class="q9t-dot"></i><b>${q.h}</b><ul>${lis(q)}</ul></div>`).join("")}</div>`;
   if (v === "big") return `${Q9_HEAD}<div class="q9b">${Q2.map((q, i) => `<div class="q9b-r"><div class="q9b-n">${Q9_DAYS[i]}<small>days</small></div><div><b>${q.h}</b><ul>${lis(q)}</ul></div></div>`).join("")}</div>`;
   if (v === "check") return `${Q9_HEAD}<div class="q9c"><div class="q9c-bar"><span>Day 1</span><i></i><span>Day 90</span></div><div class="q9c-cols">${Q2.map((q, i) => `<div class="q9c-c"><span class="mono">By day ${Q9_DAYS[i]}</span><b>${q.h}</b><ul>${q.li.map((x, j) => `<li style="--d:${(i * 4 + j) * 140}ms"><em></em>${x}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
-  if (v === "combo") return `${Q9_HEAD}<div class="q9x">${Q2.map((q, i) => `<div class="q9x-c"><div class="q9x-top"><svg class="q9r-ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36"/><circle class="on" cx="42" cy="42" r="36" pathLength="90" style="--to:${Q9_DAYS[i]};--rd:${i * 1.3}s;--col:${q9Col(Q9_DAYS[i] / 90)}"/></svg><div class="q9r-n">${Q9_DAYS[i]}<small>days</small></div></div><b>${q.h}</b><ul>${q.li.map((x, j) => `<li style="--d:${(i * 1.3 + (j + 1) * 1.1 / q.li.length).toFixed(2)}s"><em></em>${x}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  if (v === "combo") return `${Q9_HEAD}<div class="q9x">${Q2.map((q, i) => `<div class="q9x-c"><div class="q9x-top"><svg class="q9r-ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36"/><circle class="on" cx="42" cy="42" r="36" pathLength="90" style="--to:${Q9_DAYS[i]};--col:${q9Col(Q9_DAYS[i] / 90)}"/></svg><div class="q9r-n">${Q9_DAYS[i]}<small>days</small></div></div><b>${q.h}</b><ul>${q.li.map((x, j) => `<li style="--d:${((j + 1) * 1.1 / q.li.length).toFixed(2)}s"><em></em>${x}</li>`).join("")}</ul></div>`).join("")}</div>`;
   if (v === "rings") return `${Q9_HEAD}<div class="q9r">${Q2.map((q, i) => `<div class="q9r-c"><svg class="q9r-ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36"/><circle class="on" cx="42" cy="42" r="36" pathLength="90" style="stroke-dasharray:${Q9_DAYS[i]} 90"/></svg><div class="q9r-n">${Q9_DAYS[i]}<small>days</small></div><b>${q.h}</b><ul>${lis(q)}</ul></div>`).join("")}</div>`;
   return `${Q9_HEAD}<div class="q2-cols">${Q2.map(q => `<div class="q2-c"><span class="mono">${q.k}</span><b>${q.h}</b><ul>${lis(q)}</ul></div>`).join("")}</div>`;
 }
@@ -2074,8 +2074,16 @@ function setQ9(v){
   document.querySelectorAll(".q9-pick button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   drawRoadArrows(); q9Watch();
 }
+let q9Cards = null;
 function q9Watch(){   // without the pinned scroll (phones, reduced motion) the plan plays once it is on screen
   const el = document.querySelector("#track .q9c, #track .q9x"); if (!el || (seqOn && el.classList.contains("q9x"))) return;
+  if (el.classList.contains("q9x")){   // each of 30, 60 and 90 plays when it is reached, and is ready to play again once fully off screen
+    if (q9Cards) q9Cards.disconnect();
+    q9Cards = new IntersectionObserver(es => es.forEach(e => {
+      if (e.intersectionRatio >= .4) e.target.classList.add("go"); else if (!e.isIntersecting) e.target.classList.remove("go");
+    }), {threshold:[0, .4]});
+    return el.querySelectorAll(".q9x-c").forEach(c => q9Cards.observe(c));
+  }
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("go", e.isIntersecting)), {threshold:.35});
   io.observe(el);
 }
@@ -2119,7 +2127,10 @@ function drawRoadArrows(){
   seqOn = ROAD_VIEW === "c" && innerWidth > 760 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   tr.classList.toggle("seq-on", seqOn);
   if (!seqOn){ SEQ = []; PLAN = null; const road = $("roadmap"); road.classList.remove("seqpin"); road.style.removeProperty("height"); tr.style.removeProperty("transform");
-    tr.querySelectorAll("[data-seq]").forEach(e => { e.style.opacity = ""; e.style.transform = ""; }); return; }
+    tr.querySelectorAll("[data-seq]").forEach(e => { e.style.opacity = ""; e.style.transform = ""; });
+    const x = tr.querySelector(".q9x.seqd");   // was wide, now narrow (a phone turned upright): hand the plan back to q9Watch
+    if (x){ x.classList.remove("seqd"); x.querySelectorAll("circle.on").forEach(c => { c.style.strokeDasharray = ""; c.style.stroke = ""; }); x.querySelectorAll(".t,.done").forEach(c => c.classList.remove("t", "done")); q9Watch(); }
+    return; }
   const cols = [...tr.querySelectorAll(".rc-col")], gate = tr.querySelector(".rc-gate"), q2 = tr.querySelector(".q2");
   if (cols.length < 3 || !gate || !q2) return;
   const box = c => { const o = offIn(c, tr); return {l:o.x, t:o.y, w:c.offsetWidth, cx:o.x + c.offsetWidth/2, b:o.y + c.offsetHeight}; };
