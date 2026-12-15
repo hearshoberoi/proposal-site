@@ -1148,7 +1148,7 @@ html.ap-on,html.ap-on body{background:var(--navy)!important}html.ap-on body>*:no
 
 <nav class="nav" id="nav">
   <div class="who" aria-label="Hearsh Oberoi for Flashfood"><span>Hearsh Oberoi</span><span class="x">×</span><img src="img/logo_crop.png" alt="Flashfood"></div>
-  <div class="links"><a href="#hi" data-jump>About</a><a href="#tour" data-jump>Prototype</a><a href="#roadmap" data-jump>Roadmap</a><a class="pill" href="#tour" data-jump>Try the prototype</a></div>
+  <div class="links"><a href="#hi" data-jump>About</a><a href="#roadmap" data-jump>Roadmap</a><a class="pill" href="#tour" data-jump>Try the prototype</a></div>
 </nav>
 
 <!-- 00 HERO -->
@@ -2373,9 +2373,9 @@ function frame(now){
     FLOATS.forEach(f => f.style.transform = `translate(${f.dataset.fx*ip}px, ${f.dataset.fy*ip}px)`);
     const boost = 1 + Math.min(12, Math.abs(heroVel) * .6);
     heroRows.forEach((row, k) => {
-      const half = rowHalf[k] || 1e6;
+      const half = rowHalf[k] || (rowHalf[k] = row.scrollWidth / 2);
       heroX[k] -= row.dataset.dir * .04 * dt * boost;
-      if (heroX[k] < -half) heroX[k] += half; if (heroX[k] > 0) heroX[k] -= half;
+      if (half > 0) heroX[k] = ((heroX[k] % half) - half) % half;
       row.style.transform = `translateX(${heroX[k]}px)`;
     });
   }
